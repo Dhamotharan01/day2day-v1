@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Day2Day Version 1: people, pay and planning in one place</title>
+<meta name="claude:search" content="Landing page for Day2Day Version 1, a fictional cloud platform for HR, payroll, finance and workforce planning. Visitors switch between product tabs that preview each module, then browse solutions and a contact section. Styled as a modern enterprise software marketing site, similar in genre to HR and finance suites.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fb;--surface:#fff;--ink:#12233a;--muted:#55657a;--line:#dbe2ec;--accent:#2f4bd8;--accent-ink:#fff;--warm:#ffb703;--deep:#0e2a47;--deep-ink:#eaf0f8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1522;--surface:#13223a;--ink:#e8eef7;--muted:#9fb0c7;--line:#26385a;--accent:#8ea2ff;--accent-ink:#0b1522;--deep:#060e18;--deep-ink:#e8eef7}}
+:root[data-theme="dark"]{--bg:#0b1522;--surface:#13223a;--ink:#e8eef7;--muted:#9fb0c7;--line:#26385a;--accent:#8ea2ff;--accent-ink:#0b1522;--deep:#060e18;--deep-ink:#e8eef7}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Source Sans 3",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:28px;height:68px}
+.logo{font:700 24px "Bricolage Grotesque",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:22px;height:22px;border-radius:50% 50% 50% 4px;background:var(--accent);display:block}
+nav ul{display:flex;gap:24px;list-style:none;margin:0 0 0 12px;padding:0;flex:1}
+nav ul a{text-decoration:none;color:var(--muted);font-weight:600}
+nav ul a:hover{color:var(--ink)}
+.btn{display:inline-block;padding:12px 22px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px;font-family:inherit}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;padding:72px 0 80px}
+.hero h1{font-size:clamp(38px,5.4vw,62px);font-weight:700;letter-spacing:-.02em}
+.hero p{color:var(--muted);font-size:19px;max-width:46ch;margin:20px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(14,42,71,.45)}
+.tabs{display:flex;border-bottom:1px solid var(--line);background:var(--bg)}
+.tabs button{flex:1;padding:14px 8px;background:none;border:0;font:600 15px "Source Sans 3",sans-serif;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);background:var(--surface)}
+.panel{padding:24px;min-height:300px}
+.panel h3{font-size:20px;margin-bottom:4px}
+.panel .sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.row b{font-weight:600}
+.row span{color:var(--muted);font-size:15px}
+.pill{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.pill.ok{border-color:var(--accent);color:var(--accent)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:8px}
+.bars div{flex:1;background:var(--accent);border-radius:5px 5px 0 0;opacity:.85}
+.bars div:last-child{background:var(--warm);opacity:1}
+.trust{border-block:1px solid var(--line);padding:22px 0}
+.trust .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted)}
+.trust strong{font:700 22px "Bricolage Grotesque",sans-serif;color:var(--ink);margin-right:8px}
+section.block{padding:88px 0}
+section.block>.wrap>h2{font-size:clamp(30px,4vw,44px);max-width:20ch;letter-spacing:-.015em}
+section.block>.wrap>p.lead{color:var(--muted);max-width:56ch;margin:14px 0 40px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.grid article{padding:30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:-1px -1px 0 0}
+.grid h3{font-size:22px;margin-bottom:10px}
+.grid p{margin:0 0 14px;color:var(--muted)}
+.grid a{font-weight:600;color:var(--accent)}
+.band{background:var(--deep);color:var(--deep-ink);padding:84px 0}
+.band .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.band h2{font-size:clamp(30px,4vw,44px)}
+.band p{opacity:.8;margin:16px 0 26px;max-width:48ch}
+.chat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:22px;display:grid;gap:12px}
+.chat div{padding:12px 16px;border-radius:12px;max-width:88%}
+.q{background:rgba(255,255,255,.14);justify-self:end}
+.a{background:var(--warm);color:#1a1200}
+.band .btn{background:var(--warm);color:#1a1200}
+.contact{padding:88px 0;text-align:left}
+.contact form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;margin-top:28px;max-width:760px}
+.contact input{padding:12px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+.contact h2{font-size:clamp(30px,4vw,44px)}
+.msg{margin-top:14px;color:var(--accent);font-weight:600;min-height:1.6em}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:860px){.hero,.band .wrap{grid-template-columns:1fr}.grid{grid-template-columns:1fr}nav ul{display:none}.contact form{grid-template-columns:1fr}nav{justify-content:space-between}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="#top"><i></i>Day2Day Version 1</a>
+<ul><li><a href="#solutions">Solutions</a></li><li><a href="#ai">Assistant</a></li><li><a href="#contact">Contact</a></li></ul>
+<a class="btn" href="#contact">Book a demo</a>
+</nav></div></header>
+
+<main id="top">
+<div class="wrap hero">
+<div>
+<h1>People, pay and planning, finally in one place.</h1>
+<p>Day2Day brings HR, payroll and finance onto a single record, so the people who run your company can answer questions without chasing five spreadsheets.</p>
+<div class="cta"><a class="btn" href="#contact">Book a demo</a><a class="btn alt" href="#solutions">See the solutions</a></div>
+</div>
+<div class="demo">
+<div class="tabs" role="tablist" aria-label="Product previews">
+<button role="tab" aria-selected="true" aria-controls="p" id="t0" data-i="0">People</button>
+<button role="tab" aria-selected="false" aria-controls="p" id="t1" data-i="1">Payroll</button>
+<button role="tab" aria-selected="false" aria-controls="p" id="t2" data-i="2">Planning</button>
+</div>
+<div class="panel" id="p" role="tabpanel" aria-labelledby="t0"></div>
+</div>
+</div>
+
+<div class="trust"><div class="wrap">
+<div><strong>2.4M</strong>employees on Day2Day</div>
+<div><strong>41</strong>countries of payroll</div>
+<div><strong>6 days</strong>average to first payroll run</div>
+</div></div>
+
+<section class="block" id="solutions"><div class="wrap">
+<h2>One record for every part of the business</h2>
+<p class="lead">Each module reads from the same employee and ledger data, so a promotion updates pay, headcount plans and budgets at once.</p>
+<div class="grid">
+<article><h3>Human resources</h3><p>Hiring, onboarding, time off and performance, with approvals that route themselves.</p><a href="#contact">Talk to us</a></article>
+<article><h3>Payroll</h3><p>Run compliant payroll across countries from one calendar, with checks before anyone is paid.</p><a href="#contact">Talk to us</a></article>
+<article><h3>Finance</h3><p>Close the books faster with live ledgers, automated accruals and clear audit trails.</p><a href="#contact">Talk to us</a></article>
+<article><h3>Workforce planning</h3><p>Model hiring against budget and see the cost of each decision before you make it.</p><a href="#contact">Talk to us</a></article>
+<article><h3>Talent and learning</h3><p>Match people to open roles and courses based on skills they already have.</p><a href="#contact">Talk to us</a></article>
+<article><h3>Reporting</h3><p>Build a report from plain questions, then share it with the people who need it.</p><a href="#contact">Talk to us</a></article>
+</div></div></section>
+
+<section class="band" id="ai"><div class="wrap">
+<div>
+<h2>Ask your data a question</h2>
+<p>The Day2Day assistant answers from your own records and shows where each number came from. Managers get answers without opening a report.</p>
+<a class="btn" href="#contact">Book a demo</a>
+</div>
+<div class="chat" aria-label="Example conversation">
+<div class="q">Which teams will hit their hiring budget by March?</div>
+<div class="a">Two teams: Support (96% used) and Field Sales (91%). Both have offers pending that would exceed plan.</div>
+<div class="q">Show the Support offers.</div>
+<div class="a">There are 3 open offers, totaling $214,000 a year. I can send them to Finance for review.</div>
+</div></div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+<h2>See Day2Day with your own data</h2>
+<form id="f"><input type="text" name="n" placeholder="Your name" aria-label="Your name" required><input type="email" name="e" placeholder="Work email" aria-label="Work email" required><button class="btn" type="submit">Book a demo</button></form>
+<div class="msg" id="m" role="status"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Day2Day Version 1. A fictional company made for this demo.</span><span>Privacy · Terms · Security</span></div></footer>
+
+<script>
+const D=[
+{t:"Open requests",s:"Waiting on you today",r:[["Time off: Priya N.","Aug 4–8",'<span class="pill ok">Approve</span>'],["New hire: Marcus L.","Starts Monday",'<span class="pill">Review</span>'],["Role change: Ana R.","Senior analyst",'<span class="pill ok">Approve</span>']]},
+{t:"Next payroll run",s:"Friday, 4 days away",r:[["Employees included","1,284",'<span class="pill ok">Ready</span>'],["Checks passed","12 of 12",'<span class="pill ok">Clear</span>'],["Total gross pay","$3.18M",'<span class="pill">Preview</span>']]},
+{t:"Headcount vs budget",s:"By quarter, this year",bars:[48,62,71,84]}
+];
+const p=document.getElementById('p'),tabs=[...document.querySelectorAll('[role=tab]')];
+function show(i){
+tabs.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);});
+p.setAttribute('aria-labelledby','t'+i);
+const d=D[i];
+let h='<h3>'+d.t+'</h3><p class="sub">'+d.s+'</p>';
+if(d.r)h+=d.r.map(x=>'<div class="row"><div><b>'+x[0]+'</b><br><span>'+x[1]+'</span></div>'+x[2]+'</div>').join('');
+if(d.bars)h+='<div class="bars">'+d.bars.map(v=>'<div style="height:'+v+'%"></div>').join('')+'</div><div class="row"><span>Q4 is the forecast</span><span class="pill">84% of budget</span></div>';
+p.innerHTML=h;
+}
+tabs.forEach(b=>{b.addEventListener('click',()=>show(+b.dataset.i));
+b.addEventListener('keydown',e=>{const i=+b.dataset.i;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(i+(e.key==='ArrowRight'?1:2))%3;show(n);tabs[n].focus();}});});
+show(0);
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const n=e.target.n.value.trim();document.getElementById('m').textContent='Thanks, '+n+'. We will email you to set up a time.';e.target.reset();});
+</script>
+</body>
+</html>
